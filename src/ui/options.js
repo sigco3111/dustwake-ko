@@ -1,3 +1,4 @@
+import {locales,localeNames,placeName} from '../locale.js'
 import {tr,button,icon,menuItem,brand,iconButton,navigation,clockTime} from './base.js'
 import {shortName,retryName} from './lines.js'
 import {label} from '../bindings.js'
@@ -10,7 +11,7 @@ export function cameraName(m,key){
   return tr(m,...names[key])
 }
 export const choices={
-  ghost:['off','guide','best'],camera:cameras,quality:['high','balanced','low'],locale:['en','zh'],
+  ghost:['off','guide','best'],camera:cameras,quality:['high','balanced','low'],locale:locales,
   volume:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1],
   distortion:[0,.25,.5,.75,1],assist:[0,.3,.6,.75,.9,1]
 }
@@ -48,7 +49,7 @@ export function options(m) {
   const on=tr(m,'On','開'),off=tr(m,'Off','關')
   const value=k=>{
     if(k==='quality')return tr(m,...{high:['High','高'],balanced:['Balanced','平衡'],low:['Low','低']}[s[k]])
-    if(k==='locale')return s[k]==='zh'?'繁體中文':'English'
+    if(k==='locale')return localeNames[s[k]]
     if(k==='camera')return cameraName(m,m.drill?.challenge?m.board.view:s[k])
     if(k==='ghost')return ghostName(m)
     if(k==='touch')return s[k]?tr(m,'Always','常開'):tr(m,'Auto','自動')
@@ -117,7 +118,7 @@ export function pause(m) {
   const retry=free&&!training?menuItem('retry',retryName(m),'replay'):''
   const more=free&&!training&&!m.drill?`<div class="skip-row">${button('previous',tr(m,'Previous','上一個'),'prev')}${button('next',tr(m,'Next feature','下一個地形'),'next')}</div>`:''
   return `<section class="page aside-menu">
-    <header>${brand()}<span>${training||m.drill?LINES[m.line].name:clockTime(m.ride.b.time||.001)} &nbsp;/&nbsp; ${training?tr(m,'Lesson','教學'):shortName(m)}</span></header>
+    <header>${brand()}<span>${training||m.drill?placeName(m,LINES[m.line].name):clockTime(m.ride.b.time||.001)} &nbsp;/&nbsp; ${training?tr(m,'Lesson','教學'):shortName(m)}</span></header>
     <main><h2>${tr(m,'Paused','已暫停')}</h2>
     <nav class="menu">
       ${menuItem('resume',tr(m,'Resume','繼續'),'go','active')}

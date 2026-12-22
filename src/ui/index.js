@@ -1,3 +1,5 @@
+import {localeTags} from '../locale.js'
+import {koFontCSS} from '../koreanFont.js'
 import {styles,routeStyles,panelStyles} from './skin.js'
 import {hudStyles} from './hudStyle.js'
 import {finishStyles} from './finishStyle.js'
@@ -24,7 +26,7 @@ const pages={title,kits,select:lineChoice,ready,ride:hud,tutorial:hud,trained,pa
 export function createUI(m,action){
   const css=document.createElement('style')
   css.textContent=styles+routeStyles+panelStyles+finishStyles+filmStyles+comparisonStyles+hudStyles+lessonStyles+kitStyles+mapStyles
-  css.textContent+=challengeStyles
+  css.textContent+=challengeStyles+koFontCSS
   document.head.append(css)
   const root=document.createElement('div')
   root.id='interface'
@@ -94,7 +96,8 @@ export function createUI(m,action){
     const keyboardFocus=keep&&root.contains(document.activeElement)?buttons().indexOf(document.activeElement):-1
     const screen=m.screen
     panel=null
-    document.documentElement.lang=m.settings.locale==='zh'?'zh-Hant':'en'
+    document.documentElement.lang=localeTags[m.settings.locale]
+    document.title={ko:'더스트웨이크 · 프리라이드 다운힐',en:'Dustwake · Freeride Descent',zh:'Dustwake · 自由下坡'}[m.settings.locale]
     changeLine()
     root.dataset.screen=screen
     root.innerHTML=(!m.hud&&['ride','tutorial','crash','replay','results','runout'].includes(screen))?'':pages[screen](m)

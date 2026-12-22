@@ -1,3 +1,4 @@
+import {placeName} from '../locale.js'
 import {LINES} from '../course.js'
 import {tr,commonHeader,button,icon,clockTime} from './base.js'
 import {surveyMarkup} from './survey.js'
@@ -11,7 +12,7 @@ export function modeName(m) {
 export function retryName(m){
   const i=m.ride.gate.index
   const mark=m.drill?.target.feature.name??(i?LINES[m.ride.line].features[i].name:tr(m,'Summit','山頂'))
-  return tr(m,'Retry ','重試 ')+mark
+  return tr(m,'Retry ','重試 ')+placeName(m,mark)
 }
 export function shortName(m) {
   if(m.drill?.challenge)return tr(m,'Trick challenge','特技挑戰')
@@ -29,7 +30,7 @@ export function lineChoice(m) {
   ]
   const options=LINES.map(l=>`<button class="route ${line===l?'active':''}" data-nav data-action="line.${l.id}" style="--route:${l.color}" aria-pressed="${l===line}">
     <i class="rank">${'<i></i>'.repeat(l.id+1)}</i>
-    <strong>${l.name}</strong><span>${difficulty(m,l.id)}</span>
+    <strong>${placeName(m,l.name)}</strong><span>${difficulty(m,l.id)}</span>
     ${icon('next')}
     </button>`).join('')
   const best=record.score?`<div class="best">${icon('medal')}${record.score.toFixed(1)} ${icon('clock')}${clockTime(record.time)}</div>`:''
@@ -37,7 +38,7 @@ export function lineChoice(m) {
   const first=second?(m.runs[0].crashed?tr(m,'DNF','退賽'):m.runs[0].marks.total.toFixed(1)):''
   const selector=practice?`<div class="stepper">
     ${button('previous','', 'prev','',`aria-label="${tr(m,'Previous feature','上一個地形')}"`)}
-    <div><small>${tr(m,'Drop in at','從這裡出發')}</small><b>${f?.name||tr(m,'Summit','山頂')}</b></div>
+    <div><small>${tr(m,'Drop in at','從這裡出發')}</small><b>${placeName(m,f?.name)||tr(m,'Summit','山頂')}</b></div>
     ${button('next','','next','',`aria-label="${tr(m,'Next feature','下一個地形')}"`)}
     </div>`:`<div class="format${second?' second':''}">${icon('flag')} ${second?tr(m,'Run two · First score '+first,'第二趟 · 首趟成績 '+first):tr(m,'Two runs. Best score counts.','共兩趟，取最高分。')}</div>`
   return `<section class="page select-page">

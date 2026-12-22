@@ -1,3 +1,4 @@
+import {placeName} from '../locale.js'
 import {brand,button,icon,iconButton,tr,kitName} from './base.js'
 import {combo} from './hud.js'
 import {jersey} from './art.js'
@@ -50,7 +51,7 @@ export function challengeMenu(m){
     const earned=completed(m.records,task)
     const id=(k+1+'').padStart(2,'0')
     return `<button data-action="challenges.${k}" aria-pressed="${k===i}" class="spot ${k===i?'selected':''} ${earned?'earned':''}">
-      <i>${id}</i> <b>${task.feature.name}</b>${icon('star')}</button>`
+      <i>${id}</i> <b>${placeName(m,task.feature.name)}</b>${icon('star')}</button>`
   }).join('')
   const over=tr(m,'Trick challenges','特技挑戰')
   const list=tr(m,'Choose jump','選擇跳台'),start=tr(m,'Start challenge','開始挑戰')
@@ -73,7 +74,7 @@ export function challengeMenu(m){
       <h2>${over}</h2>
       <div class="jump-list">
         <div class="browse">${iconButton('left',tr(m,'Previous line','上一條路線'),'prev')}
-          <strong>${route.name}</strong>
+          <strong>${placeName(m,route.name)}</strong>
           ${iconButton('right',tr(m,'Next line','下一條路線'),'next')}</div>
         <nav aria-label="${list}">${rows}</nav>
       </div>
@@ -110,7 +111,7 @@ export function challengeTitle(m){
     turn?tr(m,'Release just before the last turn ends.','最後一圈快結束前就要放開。'):
     tr(m,'Start sooner and get back on the bike before landing.','提早出招，在著地前回到騎乘姿勢。')
   return `<div class="jump-title ${won?'has-star':''}"><div class="eyebrow">${icon('star')}${heading} &nbsp; ${totalStars(m.records)} / ${challenges.length}</div>
-    <h2>${c.feature.name}</h2>
+    <h2>${placeName(m,c.feature.name)}</h2>
     ${challengeNote(m)}
     <p>${hint}</p>
     ${prize?`<button class="claim" data-action="kits.5">${jersey(5)} ${unlocked} · ${kitName(m,5)} ${icon('next')}</button>`:''}</div>`

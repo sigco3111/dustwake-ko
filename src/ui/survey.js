@@ -1,3 +1,4 @@
+import {placeName} from '../locale.js'
 import * as T from 'three'
 import {LINES,FINISH,center,altitude} from '../course.js'
 import {tr} from './base.js'
@@ -73,7 +74,7 @@ export function surveyMarkup(m){
     map+=`<circle cx="${x}" cy="${y}" r="${selected?8:hot?5:3.5}" fill="${selected?'#fff':line.color}" stroke="#211b17" stroke-width="1.8" class="mark" ${action}/>`
     if(hot){
       const side=x/innerWidth>.855?'west':m.line===2||x/innerWidth<.568?'east':'west'
-      if(f.s>74&&f.s<FINISH-65)pins+=point([x,y],f.name,'callout '+side+(selected?' selected':''),practice?'feature.'+(i+1):'')
+      if(f.s>74&&f.s<FINISH-65)pins+=point([x,y],placeName(m,f.name),'callout '+side+(selected?' selected':''),practice?'feature.'+(i+1):'')
     }
   }
   pins+=point(project(m.line,0),tr(m,'Summit','山頂'),'summit',practice?'feature.0':'')

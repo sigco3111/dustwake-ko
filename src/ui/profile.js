@@ -1,3 +1,4 @@
+import {placeName} from '../locale.js'
 import {altitude,FINISH,FORK,LINES,SUMMIT} from '../course.js'
 import {clamp} from '../math.js'
 import {marks} from '../judging.js'
@@ -55,10 +56,10 @@ export function profile(m){
   const ahead=route.features.filter(f=>f.s>b.s)
   ahead.push({s:FINISH,kind:'flag',name:tr(m,'Finish','終點')})
   const road=ahead.slice(0,2).map(f=>`<div class="route-note${f.turn<0?' left':''}">
-    ${icon(f.kind)}<div><b>${f.name}</b><small>${detail(m,f)}</small></div><strong>${Math.ceil(f.s-b.s)} m</strong>
+    ${icon(f.kind)}<div><b>${placeName(m,f.name)}</b><small>${detail(m,f)}</small></div><strong>${Math.ceil(f.s-b.s)} m</strong>
   </div>`).join('')
   return `<aside class="profile" style="--tint:${route.color}">
-    <div class="progress-label"><strong>${route.name}</strong><b>${Math.floor(clamp(b.s/FINISH)*100)}%</b></div>
+    <div class="progress-label"><strong>${placeName(m,route.name)}</strong><b>${Math.floor(clamp(b.s/FINISH)*100)}%</b></div>
     ${elevation(line,b,card)}
     <div class="profile-data"><span>${tr(m,'Score','分數')} <b>${marks(card).total.toFixed(1)}</b></span>
     <span>${tr(m,'Air','滯空')} <b>${card.air.toFixed(1)} s</b></span>

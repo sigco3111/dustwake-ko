@@ -1,3 +1,4 @@
+import {placeName} from '../locale.js'
 import {tr,button,iconButton,brand} from './base.js'
 import {advice} from './finish.js'
 import {grades,combo} from './hud.js'
@@ -44,7 +45,7 @@ export function comparison(m){
     <header>${brand()}${iconButton('toFilm',back,'close')}</header>
     <main data-scroll>
       ${challenge?challengeTitle(m):`<div class="jump-title"><div class="eyebrow">${tr(m,'Jump practice','單跳練習')}</div>
-      <h2>${target.feature.name}</h2><p>${feedback(m,hit)}</p></div>`}
+      <h2>${placeName(m,target.feature.name)}</h2><p>${feedback(m,hit)}</p></div>`}
       ${challenge?timingChart(m,hit,status(b.crash,hit)):`<div class="compare-jumps">
         <div class="jump-column measures">
           <div>${tr(m,'Takeoff','起跳速度')}</div>

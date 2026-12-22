@@ -1,9 +1,10 @@
+import {tr,placeName,localeNames} from '../locale.js'
 import {brand,icon,titleArt,jersey} from './art.js'
 import {KITS,collection} from '../kits.js'
 import {challenges,totalStars} from '../challenges.js'
 
 export {icon,brand}
-export const tr=(m,en,zh)=>m.settings.locale==='zh'?zh:en
+export {tr,placeName}
 export function button(action,label,symbol='',className='',more=''){
   return `<button type="button" class="${className}" data-action="${action}" ${more}>${symbol?icon(symbol):''}<span>${label}</span></button>`
 }
@@ -13,7 +14,7 @@ export function iconButton(action,title,symbol,extra=''){
 export function toolbar(m){
   const muted=!m.settings.sound||m.settings.volume===0
   return `<nav class="tools">
-    ${button('language',tr(m,'繁中','EN'),'','language')}
+    ${button('language',({ko:'KO',en:'EN',zh:'繁中'}[m.settings.locale]),'','language',`aria-label="${tr(m,'Language','語言')} · ${localeNames[m.settings.locale]}"`)}
     ${iconButton('mute',muted?tr(m,'Unmute','開啟音效'):tr(m,'Mute','靜音'),muted?'muted':'volume')}
     ${iconButton('settings',tr(m,'Settings','設定'),'sliders')}
     </nav>`
@@ -22,7 +23,7 @@ export function menuItem(action,label,symbol,extra=''){
   return `<button type="button" class="menu-item ${extra}" data-action="${action}" data-nav>${icon(symbol)}<span>${label}</span>${icon('next')}</button>`
 }
 export function place(m){
-  return `<span class="place">${icon('pin')}Vesper Mesa</span>`
+  return `<span class="place">${icon('pin')}${placeName(m,'Vesper Mesa')}</span>`
 }
 export function navigation(m){
   if(m.touch)return ''
@@ -38,7 +39,7 @@ export function title(m) {
   return `<section class="page title-page">
     <header><div class="event-id">${brand()}${place(m)}</div>${toolbar(m)}</header>
     <div class="title-block">
-      <h1>${titleArt}</h1>
+      <h1 aria-label="${placeName(m,'Dustwake')}">${titleArt}</h1>
       <nav class="menu">
         ${menuItem('competition',tr(m,'Competition','競賽模式'),'flag','active')}
         ${menuItem('practice',tr(m,'Free ride','自由練習'),'ride')}

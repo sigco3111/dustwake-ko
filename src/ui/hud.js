@@ -1,3 +1,4 @@
+import {placeName} from '../locale.js'
 import {tr,button,iconButton,icon,clockTime} from './base.js'
 import {label} from '../bindings.js'
 import {advice,releaseCue} from '../coach.js'
@@ -50,7 +51,7 @@ export function ready(m){
   const line=LINES[m.line],top=!m.ride.gate.index
   const controller=m.device==='gamepad'
   const f=line.features[m.ride.gate.index]
-  const start=top?line.name:f.name
+  const start=placeName(m,top?line.name:f.name)
   const ghost=m.mode==='practice'&&!m.drill
   const personal=m.settings.ghost==='best'
   const state=personal?(m.pace?clockTime(m.pace.track.duration):tr(m,'No time yet','尚無紀錄')):ghostName(m)
@@ -65,7 +66,7 @@ export function ready(m){
   const cue=m.drill&&!f.span?tr(m,'Try a new trick or improve your landing','嘗試新特技或改善落地'):
     top||f.s<=FORK?
     tr(m,['Left','Straight','Right'][line.id]+' at Split Horn',['靠左','直行','靠右'][line.id]+'通過 Split Horn'):
-    f.span?gapCue(m,f):tr(m,...kinds[f.kind])+' · '+line.name
+    f.span?gapCue(m,f):tr(m,...kinds[f.kind])+' · '+placeName(m,line.name)
   return `<section class="page ready">
     <header><div class="event-id">${iconButton('back',tr(m,'Back','返回'),'back')}<b>${shortName(m)}</b></div>
       <div class="tools">${iconButton('controls',tr(m,'Controls','操作說明'),'ride')}${iconButton('camera',tr(m,'Camera','視角'),'camera')}${iconButton('settings',tr(m,'Settings','設定'),'sliders')}</div></header>
@@ -109,9 +110,9 @@ function gapCue(m,f){
 function lineAdvice(m,f,b,hint){
   if(!hint)return ''
   const {action,range}=hint
-  if(action==='route')return LINES[b.line].name
+  if(action==='route')return placeName(m,LINES[b.line].name)
   if(action==='fork')return tr(m,['Stay left','Straight','Stay right'][b.line],
-    ['靠左','直行','靠右'][b.line])+' · '+LINES[b.line].name
+    ['靠左','直行','靠右'][b.line])+' · '+placeName(m,LINES[b.line].name)
   const target=f.span?gapCue(m,f):range.join('–')+' km/h'
   if(action==='gap')return target
   return (action==='brake'?tr(m,'Brake','煞車'):tr(m,'Pedal','踩踏'))+' · '+target
@@ -181,7 +182,7 @@ export function instrumentPanel(root,m){
       const kind=f?.kind||'flag'
       if(prevIcon!==kind)nodes.terrain.innerHTML=icon(kind)
       nodes.terrain.classList.toggle('turn-left',f?.turn<0)
-      text('feature',f?.name||tr(m,'Dustwake','Dustwake'))
+      text('feature',placeName(m,f?.name)||tr(m,'Dustwake','Dustwake'))
       text('category',tr(m,...kinds[kind])+(f?.span||f?.fall?' '+(f.span||f.fall)+' m':''))
       prevFeature=f
       prevIcon=kind

@@ -1,3 +1,4 @@
+import {placeName} from '../locale.js'
 import {tr,button,iconButton,icon,clockTime} from './base.js'
 import {label} from '../bindings.js'
 import {cameraName} from './options.js'
@@ -10,7 +11,7 @@ const hint=(m,text,key)=>m.touch?text:text+'  ·  '+key
 const sign=n=>n?(n>0?' +':' ')+n.toFixed(1):''
 
 function chapterName(m,jump){
-  return jump.feature?.name||(jump.reason?tr(m,'Crash','摔車'):tr(m,'Bunny hop','兔跳'))
+  return placeName(m,jump.feature?.name)||(jump.reason?tr(m,'Crash','摔車'):tr(m,'Bunny hop','兔跳'))
 }
 function marks(m){
   const {duration,jumps}=m.film
@@ -109,7 +110,7 @@ export function filmHud(m,root){
     put(time,clockTime(film.time||.001,1))
     const focus=currentJump(film)
     const target=practiceTarget(film)
-    if(target)put(jumpButton.querySelector('b'),target.feature.name)
+    if(target)put(jumpButton.querySelector('b'),placeName(m,target.feature.name))
     if(jumpButton.hidden===!!target)jumpButton.hidden=!target
     if(current!==focus){
       current=focus

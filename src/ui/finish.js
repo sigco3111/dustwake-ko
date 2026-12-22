@@ -1,3 +1,4 @@
+import {placeName} from '../locale.js'
 import {tr,button,icon,menuItem,brand,clockTime,iconButton,medalName,kitName} from './base.js'
 import {label} from '../bindings.js'
 import {shortName,modeName,retryName} from './lines.js'
@@ -26,7 +27,7 @@ export function crash(m){
   const [en,zh,hint,tip]=advice[b.crash]||advice.Impact
   const point=b.contact
   const board=atSign(m.ride)
-  const launch=board?` · ${point.name} · ${Math.round(board.speed)} km/h ${tr(m,'at sign','經過標示牌')}`:point?` · ${point.name} · ${Math.round(b.takeoffSpeed*3.6)} km/h ${tr(m,'at takeoff','起跳')}`:''
+  const launch=board?` · ${placeName(m,point.name)} · ${Math.round(board.speed)} km/h ${tr(m,'at sign','經過標示牌')}`:point?` · ${placeName(m,point.name)} · ${Math.round(b.takeoffSpeed*3.6)} km/h ${tr(m,'at takeoff','起跳')}`:''
   const approach=point?.approach?.join('–')+' km/h'
   const gap=point?.span&&(b.crash==='Cased the gap'||b.crash==='Overshot')
   const adviceText=gap?tr(m,
@@ -36,7 +37,7 @@ export function crash(m){
   const rematch=m.playScreen==='tutorial'?tr(m,'Retry lesson','重試教學'):retryName(m)
   const cmd=m.device==='gamepad'?'View':label(m,'keys','retry')
   return `<section class="page aside-menu wreck">
-    <header>${brand()}<span>${LINES[b.line].name} &nbsp;/&nbsp; ${shortName(m)}</span></header>
+    <header>${brand()}<span>${placeName(m,LINES[b.line].name)} &nbsp;/&nbsp; ${shortName(m)}</span></header>
     <main><div><div class="eyebrow">${tr(m,'Crash','摔車')} &nbsp; / &nbsp; ${Math.round(b.s)} m${launch}</div>
     <h2>${tr(m,en,zh)}</h2>
     <p>${adviceText}</p></div>
@@ -74,7 +75,7 @@ function records(m){
     ${LINES.map(({id,name,color})=>{
       const rec=m.records[id]
       return `<div class="line-record" style="--route:${color}">
-        <b>${name}</b>
+        <b>${placeName(m,name)}</b>
         <span>${rec.time?clockTime(rec.time):'–'}</span>
         <span>${rec.score?rec.score.toFixed(1):'–'}</span>
         <i class="medal tier${rec.medal}">${rec.medal?icon('medal')+medalName(m,rec.medal):'–'}</i>
@@ -108,7 +109,7 @@ function judgeNote(m){
     best:[air+' s in the air and a clean landing. Watch it again.','滯空 '+air+' 秒，完美落地。重溫這一跳。']
   }
   return `<button class="judge-note" data-action="reviewJump.${feature.s}" data-tip>
-    ${icon('replay')}<span><b>${judge}</b> &nbsp; / &nbsp; ${feature.name}
+    ${icon('replay')}<span><b>${judge}</b> &nbsp; / &nbsp; ${placeName(m,feature.name)}
       <small>${tr(m,...tips[key])}</small></span>
   </button>`
 }
@@ -140,7 +141,7 @@ export function results(m){
     ${prize}${iconButton('title',tr(m,'Exit to title','返回主畫面'),'close')}</header>
     <main data-scroll>
       <div class="mark-card">
-        <div class="run-id"><div class="eyebrow">${LINES[res.line].name} &nbsp; / &nbsp; ${runName}</div>${switchRun}</div>
+        <div class="run-id"><div class="eyebrow">${placeName(m,LINES[res.line].name)} &nbsp; / &nbsp; ${runName}</div>${switchRun}</div>
         <div class="final-score"><b>${res.crashed?'DNF':score.total.toFixed(1)}</b>
         <div><strong>${badge}</strong>${res.crashed?'':mark}</div></div>
         <div class="stats"><span class="${m.newBest?.time?'quicker':''}">${icon('clock')}${clockTime(res.time)}${split}</span><span>${icon('jump')}${res.air.toFixed(1)} s</span>
