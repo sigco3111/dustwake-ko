@@ -20,5 +20,11 @@ const tag = /<script type="module" src="\/src\/main\.js"><\/script>/;
 if (!tag.test(html)) throw new Error('index.html must contain <script type="module" src="/src/main.js"></script>');
 html = html.replace(tag, () => `<script type="module">\n${js}\n</script>`);
 fs.mkdirSync('dist', { recursive: true });
+// Keep license notices in the single-file offline build as well as in the repository.
+const notices = ['LICENSE', 'src/Korean-font-OFL.txt'].map(path => fs.readFileSync(path, 'utf8')).join('\n');
+html = html.replace('<!doctype html>', () => '<!doctype html>\n<!--\n' + notices.replace(/[ \t]+$/gm, '').replace(/-->/g, '-- >') + '\n-->');
 fs.writeFileSync('dist/index.html', html);
+fs.mkdirSync('docs', { recursive: true });
+fs.writeFileSync('docs/index.html', html);
+fs.writeFileSync('docs/.nojekyll', '');
 console.log(`dist/index.html ${fs.statSync('dist/index.html').size} bytes in ${Date.now() - t0} ms`);
