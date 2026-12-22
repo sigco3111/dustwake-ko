@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 // Stored by action. The menu retains a dependable way back on every device.
 export const DEFAULT_MAP={
   keys:{
@@ -32,7 +33,7 @@ export function allowed(device,k){
 export function label(m,device,name){
   const k=(m.settings.bindings||DEFAULT_MAP)[device][name]
   if(device==='pad')return padNames[k]
-  if(device==='mouse')return mouseNames[k][Number(m.settings.locale==='zh')]
+  if(device==='mouse')return tr(m,...mouseNames[k])
   return keyNames[k]||k.replace(/^(?:Key|Digit)/,'').replace('Numpad','N')
 }
 

@@ -1,3 +1,4 @@
+import {locales} from './locale.js'
 import {clamp} from './math.js'
 import {LINES} from './course.js'
 import {medalFor} from './judging.js'
@@ -7,7 +8,7 @@ import {challenges} from './challenges.js'
 
 const KEY='dustwake.records.1'
 export const DEFAULTS={
-  locale:'en',quality:'high',camera:'helmet',volume:.8,music:true,sound:true,
+  locale:'ko',quality:'high',camera:'helmet',volume:.8,music:true,sound:true,
   guide:true,ghost:'off',invert:false,assist:.9,distortion:1,shake:true,touch:false,kit:0
 }
 const inRange=(n,min,max,otherwise)=>Number.isFinite(n)?clamp(n,min,max):otherwise
@@ -19,7 +20,7 @@ export function sanitize(value) {
     if(typeof raw[k]==='boolean')settings[k]=raw[k]
   }
   settings.quality=choice(raw.quality,['high','balanced','low'])
-  settings.locale=choice(raw.locale,['en','zh'])
+  settings.locale=choice(raw.locale,locales)
   settings.camera=choice(raw.camera,['helmet','pole','chase'])
   settings.ghost=choice(raw.ghost,['off','guide','best'])
   for(const k of ['volume','distortion','assist'])settings[k]=inRange(raw[k],0,1,DEFAULTS[k])

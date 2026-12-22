@@ -1,3 +1,4 @@
+import {locales} from './locale.js'
 import {Ride} from './run.js'
 import {KITS,unlocked} from './kits.js'
 import {LINES} from './course.js'
@@ -21,7 +22,7 @@ export function model(params){
   if(['low','balanced','high'].includes(params.get('quality')))settings.quality=params.get('quality')
   if(params.has('distortion')&&Number.isFinite(+params.get('distortion')))settings.distortion=clamp(+params.get('distortion'))
   if(params.has('touch'))settings.touch=params.get('touch')==='1'
-  if(params.has('lang'))settings.locale=params.get('lang')==='zh'?'zh':'en'
+  if(locales.includes(params.get('lang')))settings.locale=params.get('lang')
   if(params.has('guide'))settings.guide=params.get('guide')!=='0'
   if(['off','guide','best'].includes(params.get('ghost')))settings.ghost=params.get('ghost')
   if(params.get('view')!=='kits'&&params.has('kit')&&KITS[+params.get('kit')])settings.kit=+params.get('kit')

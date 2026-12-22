@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 import * as T from 'three'
 import {createSun,bakeSun} from './sun.js'
 import {createLens,pose} from './camera.js'
@@ -15,7 +16,7 @@ export function stage(m,params) {
   const canvas=document.createElement('canvas')
   canvas.addEventListener('webglcontextcreationerror',()=>{
     const entry=document.querySelector('#entry small')
-    if(entry)entry.textContent=m.settings.locale==='zh'?'此裝置無法啟動 WebGL 2，請啟用硬體加速。':'WebGL 2 unavailable. Check hardware acceleration.'
+    if(entry)entry.textContent=tr(m,'WebGL 2 unavailable. Check hardware acceleration.','此裝置無法啟動 WebGL 2，請啟用硬體加速。')
   })
   const renderer=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'})
   renderer.info.autoReset=false
