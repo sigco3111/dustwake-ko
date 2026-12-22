@@ -4,7 +4,7 @@ import {wrap} from '../src/math.js'
 import {chassisYaw,landing,pilot,spawn,step,DT} from '../src/physics.js'
 import {Ride,checkpoints,replayState} from '../src/run.js'
 import {marks,judgeJump,scoreCard,standings,medalFor,liveField,reviewPick} from '../src/judging.js'
-import {readSave,writeSave,recordResult} from '../src/storage.js'
+import {readSave,writeSave,recordResult,sanitize} from '../src/storage.js'
 import {KITS,unlocked,collection} from '../src/kits.js'
 import {run,ranges} from '../tools/ride.mjs'
 
@@ -20,12 +20,34 @@ import {advice,releaseCue} from '../src/coach.js'
 import {MOVES} from '../src/tricks.js'
 import {challengeInput,challenges,completed,earnStar,example,exampleInput,passed,totalStars} from '../src/challenges.js'
 
+import {locales,localeTags,placeName,tr} from '../src/locale.js'
+import {adjust} from '../src/ui/options.js'
+
 let checks=0
 function test(name,fn){
   fn()
   console.log('PASS',name)
   checks++
 }
+
+test('Korean is the default; locale changes and existing saves round-trip',()=>{
+  const {settings}=sanitize(null)
+  assert.equal(settings.locale,'ko')
+  for(const locale of locales){
+    assert.equal(sanitize({settings:{locale}}).settings.locale,locale)
+    assert.ok(localeTags[locale])
+  }
+  const m={settings}
+  assert.equal(tr(m,'Competition','競賽模式'),'대회')
+  assert.equal(tr(m,'Run 2/2','第 2 趟，共 2 趟'),'2차 주행 / 총 2회')
+  assert.equal(placeName(m,LINES[0].name),'허니컴')
+  adjust(settings,'locale',1)
+  assert.equal(tr(m,'Competition','競賽模式'),'Competition')
+  adjust(settings,'locale',1)
+  assert.equal(tr(m,'Competition','競賽模式'),'競賽模式')
+  adjust(settings,'locale',1)
+  assert.equal(settings.locale,'ko')
+})
 
 test('pause profile follows the live route and shows approach speeds before every gap',()=>{
   for(const {id,features} of LINES){
